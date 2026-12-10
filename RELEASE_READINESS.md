@@ -159,8 +159,8 @@ native modules (macOS, Windows) and in the CycloneDX SBOM (all platforms).
 1. crates.io: configure Trusted Publishing (`publish-crates.yml`, environment `crates-io`) for later releases and make sure
    the token used for the first release is revoked.
 2. Optionally create a GitHub Release for `v0.1.0` (not done).
-3. Publish the Zenodo record; then set `\fgnpublishedtrue` is already in the deposited article, so only the repository
-   README badge, the "reserved" wording in README/CITATION.cff and `docs/reproducibility.md` need updating.
+3. Publish the Zenodo record. The deposited article already shows the DOI as final; afterwards update the repository
+   README badge, the "reserved" wording in README/CITATION.cff and `docs/reproducibility.md`.
 4. Resolve the owner items of `LICENSE_AUDIT.md` section 7.
 
 Details and commands: `release/RELEASE_CHECKLIST.md`.
