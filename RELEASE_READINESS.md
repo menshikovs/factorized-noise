@@ -1,10 +1,11 @@
 # Release readiness — factorized-noise 0.1.0
 
-**Status: READY WITH RESTRICTIONS**
+**Status: READY WITH RESTRICTIONS** (CI verified on GitHub Actions, see below)
 
 The Rust crate and the Python package build, pass their tests and pass packaging checks **on one platform
-(Windows 11 x86-64)**. Nothing has been published, and none of the CI workflows has been executed on GitHub.
-Everything marked *pending* below is unverified, not passed.
+(Windows 11 x86-64)** and, per the GitHub Actions results below, on the other platforms listed there. Nothing has been
+published: no tag, no release, no package upload, and the Zenodo DOI 10.5281/zenodo.25058208 is reserved but the
+record is not published. Everything marked *pending* is unverified, not passed.
 
 ## What was actually run (all on Windows 11 x86-64, rustc 1.99.0, 2026-12-10)
 
@@ -50,7 +51,7 @@ Artifacts: `dist/` (wheel, sdist, `.crate`, `SHA256SUMS`; rebuilt 2026-12-10 aft
 * Pure-Python reference vs. Rust: agreement within tolerance (largest observed difference ≈ 4.4e-16 on the
   fixtures; a measurement, not a bound).
 * Bit-for-bit equality on other operating systems / CPUs is **not claimed**. Default tests use an absolute
-  tolerance of 1e-12; whether the quaternion golden vectors meet it on Linux and macOS is **pending**.
+  tolerance of 1e-12; on GitHub Actions the golden vectors also matched **bitwise** on Linux x86-64, macOS ARM64 and macOS x86-64 (see below).
 
 ### Benchmarks
 
@@ -91,14 +92,36 @@ directories) taken before the work is identical to the one taken after.
   platform. Golden assertions were **not** weakened. Runner labels `macos-15-intel` and `ubuntu-24.04-arm` kept.
   Syntax of all five workflows parses; **none has run — status pending.**
 
-## Pending (not run) — requires GitHub / other platforms
+## GitHub Actions results (https://github.com/menshikovs/factorized-noise)
 
-* **All GitHub Actions workflows**: pending. Third-party action versions and the `cargo add --path` step of
-  `crate-package` are unverified until the first run.
-* **Platforms never built or tested:** Linux x86-64 (manylinux), Linux ARM64, macOS ARM64, macOS x86-64,
-  Windows ARM64, musllinux, PyPy, free-threaded CPython. Whether the quaternion golden vectors match bitwise or within
-  1e-12 there is unknown; the numerical cause of any difference must be established, not tolerated.
-* Python 3.15+; TestPyPI/PyPI/crates.io installation; docs.rs build.
+Pushed without force. `e3e3402` (112 files, initial commit) exposed two real problems, fixed in `f4fd2dd`: `cargo fmt`
+with the current rustfmt, and a GIL-release test whose threshold assumed fine OS timer granularity (Windows ticks at
+~15.6 ms; the threshold now scales with elapsed time, and a held GIL would still give 0-1 ticks). No numerical test was
+weakened. `2acb303` adds the reserved-DOI metadata.
+
+Results on `f4fd2dd` and `2acb303` (a platform is listed as passed only if its job completed with success):
+
+| Check | Result |
+|---|---|
+| Rust tests: Windows x86-64, Linux x86-64, macOS ARM64 (macos-15) | passed |
+| Rust tests: macOS x86-64 (macos-15-intel) | passed on `f4fd2dd`; on `2acb303` the runner was never acquired (infrastructure, job cancelled) - **not re-run yet** |
+| Golden vectors, strict bits | bitwise match on Windows, Linux x86-64, macOS ARM64, macOS x86-64 |
+| Rust MSRV 1.74.1 (library) and 1.80.1 (`parallel`) | passed |
+| fmt, clippy, doc, ruff, mypy | passed |
+| Python 3.10-3.14 on Linux x86-64 and Windows x86-64 | passed |
+| Python 3.10-3.14 on macOS ARM64 | passed (3.12 was cancelled on `f4fd2dd` and passed on `2acb303`) |
+| Oldest NumPy (1.26.4), sdist standalone, crate packaging | passed |
+| Wheels: windows-x86_64, linux-x86_64 (manylinux), linux-aarch64, macos-arm64, macos-x86_64, sdist | built, `2acb303` Wheels run: success |
+| Wheel install smoke tests (Win 3.10/3.14, Linux 3.10/3.14, Linux ARM64 3.12, macOS x86-64 3.12, macOS ARM64 3.10/3.14) | passed |
+
+Linux ARM64 was exercised through the wheel build and an install smoke test only, not the full Rust/Python suites.
+
+## Pending (not run)
+
+* **Platforms never built or tested:** Windows ARM64, musllinux, PyPy, free-threaded CPython; Python 3.15+.
+* TestPyPI/PyPI/crates.io installation; docs.rs build.
+* Re-run of `Rust tests (macos-15-intel)` on the latest commit.
+* Zenodo record publication (DOI reserved only).
 
 ## Actions after the GitHub repository exists (in order)
 
