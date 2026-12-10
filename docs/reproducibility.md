@@ -34,4 +34,4 @@ files.
 ## Citing
 
 Cite the article and the software separately. [`CITATION.cff`](../CITATION.cff) holds both records, and the README has
-BibTeX entries. Software version 0.1.0 has not been tagged or released.
+BibTeX entries. Software version 0.1.0 is published on PyPI and crates.io (git tag `v0.1.0`).

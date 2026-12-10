@@ -23,18 +23,18 @@ package implements them and does not re-derive them.
 | Python (≥ 3.10, NumPy) | `pip install factorized-noise` | `import factorized_noise` |
 | Rust (edition 2021) | `cargo add factorized-noise` | `use factorized_noise::...` |
 
-> **Status:** version 0.1.0 is built and tested locally but **not yet published**. Until it is,
-> install from a source checkout (`pip install .` needs a Rust toolchain). See
+> **Status:** version 0.1.0 is published on [PyPI](https://pypi.org/project/factorized-noise/) and
+> [crates.io](https://crates.io/crates/factorized-noise) (git tag `v0.1.0`). See
 > [RELEASE_READINESS.md](https://github.com/menshikovs/factorized-noise/blob/main/RELEASE_READINESS.md) for exactly what has been verified.
 
 ## Installation
 
 ```bash
-pip install factorized-noise          # once released; wheels are abi3 (one wheel per platform)
+pip install factorized-noise          # wheels are abi3 (one wheel per platform)
 pip install "factorized-noise[viz]"   # + matplotlib and Pillow for the showcase examples
 
 # from a checkout (builds the Rust extension with maturin):
-pip install .
+pip install .   # needs a Rust toolchain
 ```
 
 ```toml
@@ -209,7 +209,7 @@ Cite the article for the mathematics, experiments and figures, and cite the soft
 Both records are in [`CITATION.cff`](https://github.com/menshikovs/factorized-noise/blob/main/CITATION.cff).
 
 **The article's Zenodo DOI, [10.5281/zenodo.25058208](https://doi.org/10.5281/zenodo.25058208), is reserved and the record is not yet published, so the link does not resolve yet.**
-Software version 0.1.0 is prepared in this repository and has not been tagged, released or uploaded to any package index.
+Software version 0.1.0 is published on PyPI and crates.io (git tag `v0.1.0`).
 
 <!-- Activate the badge below only after the Zenodo record is published:
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25058208.svg)](https://doi.org/10.5281/zenodo.25058208)
@@ -233,7 +233,7 @@ Software version 0.1.0 is prepared in this repository and has not been tagged, r
   year    = {2026},
   version = {0.1.0},
   url     = {https://github.com/menshikovs/factorized-noise},
-  note    = {Not yet tagged or released}
+  note    = {Tag v0.1.0; PyPI and crates.io}
 }
 ```
 

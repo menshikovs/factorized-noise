@@ -1,11 +1,10 @@
 # Release readiness — factorized-noise 0.1.0
 
-**Status: READY WITH RESTRICTIONS** (CI verified on GitHub Actions, see below)
+**Status: RELEASED (0.1.0 on crates.io and PyPI)**
 
-The Rust crate and the Python package build, pass their tests and pass packaging checks **on one platform
-(Windows 11 x86-64)** and, per the GitHub Actions results below, on the other platforms listed there. Nothing has been
-published: no tag, no release, no package upload, and the Zenodo DOI 10.5281/zenodo.25058208 is reserved but the
-record is not published. Everything marked *pending* is unverified, not passed.
+Version 0.1.0 is published on crates.io, TestPyPI and PyPI from git tag `v0.1.0` (commit `2026245`, all CI and
+wheel jobs green). The Zenodo DOI 10.5281/zenodo.25058208 is reserved but the record is not published. Everything marked
+*pending* below is unverified, not passed.
 
 ## What was actually run (all on Windows 11 x86-64, rustc 1.99.0, 2026-12-10)
 
@@ -138,15 +137,22 @@ native modules (macOS, Windows) and in the CycloneDX SBOM (all platforms).
   passed, golden vectors bitwise, wheel install in a clean venv, `twine check` passed. No algorithm, API or numerical test changed.
 * **Tag.** `v0.1.0` points to `1bfff81`, which predates this fix. `publish-pypi.yml` uses the workflow files of the tag it
   runs from, so publishing from that tag would build unchecked wheels. The tag has not been moved by this work.
-* **Published state.** crates.io has `factorized-noise` 0.1.0 (checksum equals the locally built `.crate`).
-  PyPI and TestPyPI have no `factorized-noise` project. No GitHub release exists.
+* **Tag.** `v0.1.0` was moved by the owner (with the owner's consent) from `1bfff81` to `2026245` before any PyPI
+  upload; release validation on the new tag passed.
+* **Published state.**
+  * crates.io: `factorized-noise` 0.1.0 (checksum equals the locally built `.crate`).
+  * TestPyPI: 0.1.0, five wheels and the sdist; installed in a clean venv, imports and computes.
+  * PyPI: 0.1.0, five wheels (Windows x86-64, Linux x86-64, Linux ARM64, macOS ARM64, macOS x86-64) and the sdist;
+    installed from PyPI in a clean venv on Windows x86-64 (`ScalarNoise(42, 4).sample([0.137, 0.271, 0.419])` =
+    0.2768263850384108, equal to the batch call). The four non-Windows wheels were downloaded from PyPI and passed
+    `tools/check_artifacts.py`; they were not executed locally (their install smoke tests ran in CI).
+  * No GitHub Release object exists.
 
 ## Pending (not run)
 
 * **Not built or tested:** Windows ARM64, musllinux, PyPy, free-threaded CPython; Python 3.15+.
 * TestPyPI/PyPI installation; docs.rs build.
 * Zenodo record publication (DOI reserved only).
-* Release validation (`release-validation.yml`) on a tag that contains `2026245`.
 
 ## Actions after the GitHub repository exists (in order)
 
