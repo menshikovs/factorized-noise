@@ -151,27 +151,17 @@ native modules (macOS, Windows) and in the CycloneDX SBOM (all platforms).
 ## Pending (not run)
 
 * **Not built or tested:** Windows ARM64, musllinux, PyPy, free-threaded CPython; Python 3.15+.
-* TestPyPI/PyPI installation; docs.rs build.
+* docs.rs build; execution of the public wheels on platforms other than Windows x86-64 outside CI.
 * Zenodo record publication (DOI reserved only).
 
-## Actions after the GitHub repository exists (in order)
+## Remaining owner actions
 
-1. `git add` / review / commit; push; create the repository **yourself** (nothing here creates one).
-2. Add `repository`/`homepage`/`documentation` (Cargo) and `[project.urls]` (pyproject); make README image links
-   absolute; rebuild (`python tools/build_release.py`).
-3. Wait for CI (`ci.yml`, `wheels.yml`). Fix failures; investigate any quaternion golden difference numerically;
-   then update this file with real results.
-4. Resolve the owner items of `LICENSE_AUDIT.md` §7.
-5. Create GitHub environments `testpypi`, `pypi`, `crates-io` without required reviewers.
-6. Tag `v0.1.0`; run `release-validation.yml`.
-7. TestPyPI: add a *pending trusted publisher*, dispatch `publish-pypi.yml` (target `testpypi`), install from TestPyPI in
-   a clean venv.
-8. crates.io: **manual first release** — scoped token, `cargo login` at the prompt, dry run, `cargo publish`, then revoke
-   the token.
-9. crates.io: configure Trusted Publishing (`publish-crates.yml`, environment `crates-io`) for later releases.
-10. PyPI: add the pending trusted publisher, dispatch `publish-pypi.yml` (target `pypi`).
-11. Verify installation of the public packages from a clean environment outside the repository.
-12. Apply the article patch with `\fgnreleasedtrue` only now. DOI registration is your separate decision.
+1. crates.io: configure Trusted Publishing (`publish-crates.yml`, environment `crates-io`) for later releases and make sure
+   the token used for the first release is revoked.
+2. Optionally create a GitHub Release for `v0.1.0` (not done).
+3. Publish the Zenodo record; then set `\fgnpublishedtrue` is already in the deposited article, so only the repository
+   README badge, the "reserved" wording in README/CITATION.cff and `docs/reproducibility.md` need updating.
+4. Resolve the owner items of `LICENSE_AUDIT.md` section 7.
 
 Details and commands: `release/RELEASE_CHECKLIST.md`.
 
