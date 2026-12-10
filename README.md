@@ -201,12 +201,41 @@ platforms numerical equivalence within a tolerance is what is tested. Details:
 [Getting Started](https://github.com/menshikovs/factorized-noise/blob/main/docs/getting-started.md) · [API reference](https://github.com/menshikovs/factorized-noise/blob/main/docs/api-reference.md) ·
 [Procedural generation](https://github.com/menshikovs/factorized-noise/blob/main/docs/procedural-generation.md) · [High-dimensional sampling](https://github.com/menshikovs/factorized-noise/blob/main/docs/high-dimensional-sampling.md) ·
 [Incremental evaluation](https://github.com/menshikovs/factorized-noise/blob/main/docs/incremental-evaluation.md) · [Numerical guarantees](https://github.com/menshikovs/factorized-noise/blob/main/docs/numerical-guarantees.md) ·
-[Performance guide](https://github.com/menshikovs/factorized-noise/blob/main/docs/performance-guide.md) · [Benchmarks](https://github.com/menshikovs/factorized-noise/blob/main/benchmarks/README.md)
+[Performance guide](https://github.com/menshikovs/factorized-noise/blob/main/docs/performance-guide.md) · [Reproducibility and citation](https://github.com/menshikovs/factorized-noise/blob/main/docs/reproducibility.md) · [Benchmarks](https://github.com/menshikovs/factorized-noise/blob/main/benchmarks/README.md)
 
 ## Citation
 
-If you use this software, please cite the article *Factorized Gradient Noise: Algorithms, Applications and
-Mathematical Foundations* (A. Meņšikovs) and the software record in [`CITATION.cff`](https://github.com/menshikovs/factorized-noise/blob/main/CITATION.cff).
+Cite the article for the mathematics, experiments and figures, and cite the software separately if you use this package.
+Both records are in [`CITATION.cff`](https://github.com/menshikovs/factorized-noise/blob/main/CITATION.cff).
+
+**The article's Zenodo DOI, [10.5281/zenodo.25058208](https://doi.org/10.5281/zenodo.25058208), is reserved and the record is not yet published, so the link does not resolve yet.**
+Software version 0.1.0 is prepared in this repository and has not been tagged, released or uploaded to any package index.
+
+<!-- Activate the badge below only after the Zenodo record is published:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25058208.svg)](https://doi.org/10.5281/zenodo.25058208)
+-->
+
+```bibtex
+% The article DOI is reserved and not yet published.
+@techreport{mensikovs2026fgn,
+  author      = {Me{\c{n}}{\v{s}}ikovs, Akims},
+  title       = {Factorized Gradient Noise: Algorithms, Applications and Mathematical Foundations},
+  institution = {Zenodo},
+  year        = {2026},
+  number      = {Version 1.0},
+  doi         = {10.5281/zenodo.25058208},
+  note        = {Zenodo DOI reserved, not yet published}
+}
+
+@software{mensikovs2026fgnsoftware,
+  author  = {Me{\c{n}}{\v{s}}ikovs, Akims},
+  title   = {factorized-noise: Factorized Gradient Noise for Python and Rust},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/menshikovs/factorized-noise},
+  note    = {Not yet tagged or released}
+}
+```
 
 ## License
 

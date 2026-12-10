@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "To cite the software, use this record. For the mathematics and experiments, cite the preferred publication."
+message: "Cite the article for the mathematics and experiments, and this software record for the package. The article DOI is reserved on Zenodo and the record is not yet published."
 type: software
 title: "factorized-noise: Factorized Gradient Noise for Python and Rust"
 version: "0.1.0"
@@ -14,6 +14,12 @@ authors:
 preferred-citation:
   type: report
   title: "Factorized Gradient Noise: Algorithms, Applications and Mathematical Foundations"
+  version: "1.0"
+  # Reserved on Zenodo. The record is not yet published, so the DOI does not resolve until publication.
+  doi: 10.5281/zenodo.25058208
+  year: 2026
+  institution:
+    name: Zenodo
   authors:
     - given-names: Akims
       family-names: Meņšikovs
