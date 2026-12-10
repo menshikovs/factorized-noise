@@ -278,9 +278,11 @@ def test_gil_is_released_during_batches():
     elapsed = time.perf_counter() - start
     stop.set()
     t.join()
-    # A GIL-holding call longer than 50 ms would starve the ticker completely.
+    # A GIL-holding call longer than 50 ms would starve the ticker completely (0-1 ticks). The
+    # sleep granularity is OS dependent (about 15.6 ms on Windows, so ~64-97 ticks/s instead of 1000),
+    # hence the threshold of 20 ticks per second, which is still far above the starved case.
     assert elapsed > 0.05, "batch too fast to observe"
-    assert len(ticks) > elapsed * 100
+    assert len(ticks) > elapsed * 20
 
 
 @pytest.mark.parametrize("cls", CLASSES)

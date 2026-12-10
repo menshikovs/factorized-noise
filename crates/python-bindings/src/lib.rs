@@ -538,12 +538,18 @@ noise_class!(
     ///
     ///     noise = ScalarNoise(seed=42, rank=4)
     ///     value = noise.sample([0.137, 0.271, 0.419])
-    PyScalarNoise, "ScalarNoise", fgn::ScalarNoise, PyScalarCache, "ScalarCache", fgn::ScalarCache,
+    PyScalarNoise,
+    "ScalarNoise",
+    fgn::ScalarNoise,
+    PyScalarCache,
+    "ScalarCache",
+    fgn::ScalarCache,
     {
         #[new]
         #[pyo3(signature = (seed, rank=1))]
         fn new(seed: &Bound<'_, PyAny>, rank: i64) -> PyResult<Self> {
-            let inner = fgn::ScalarNoise::new(extract_seed(seed)?, rank_from(rank)?).map_err(to_py_err)?;
+            let inner =
+                fgn::ScalarNoise::new(extract_seed(seed)?, rank_from(rank)?).map_err(to_py_err)?;
             Ok(Self { inner })
         }
 
@@ -555,15 +561,23 @@ noise_class!(
 
         /// A sampler with the same rank and a different seed.
         fn with_seed(&self, seed: &Bound<'_, PyAny>) -> PyResult<Self> {
-            Ok(Self { inner: self.inner.with_seed(extract_seed(seed)?) })
+            Ok(Self {
+                inner: self.inner.with_seed(extract_seed(seed)?),
+            })
         }
 
         fn __repr__(&self) -> String {
-            format!("ScalarNoise(seed={}, rank={})", self.inner.seed(), self.inner.rank())
+            format!(
+                "ScalarNoise(seed={}, rank={})",
+                self.inner.seed(),
+                self.inner.rank()
+            )
         }
 
         fn __eq__(&self, other: &Bound<'_, PyAny>) -> bool {
-            other.extract::<PyRef<'_, Self>>().is_ok_and(|o| o.inner == self.inner)
+            other
+                .extract::<PyRef<'_, Self>>()
+                .is_ok_and(|o| o.inner == self.inner)
         }
 
         fn __hash__(&self) -> u64 {
@@ -581,12 +595,18 @@ noise_class!(
     /// Quaternion Factorized Gradient Noise with unit quaternion factors.
     ///
     /// ``QuaternionNoise(seed, rank=1)``; same argument contract as ``ScalarNoise``.
-    PyQuaternionNoise, "QuaternionNoise", fgn::QuaternionNoise, PyQuaternionCache, "QuaternionCache", fgn::QuaternionCache,
+    PyQuaternionNoise,
+    "QuaternionNoise",
+    fgn::QuaternionNoise,
+    PyQuaternionCache,
+    "QuaternionCache",
+    fgn::QuaternionCache,
     {
         #[new]
         #[pyo3(signature = (seed, rank=1))]
         fn new(seed: &Bound<'_, PyAny>, rank: i64) -> PyResult<Self> {
-            let inner = fgn::QuaternionNoise::new(extract_seed(seed)?, rank_from(rank)?).map_err(to_py_err)?;
+            let inner = fgn::QuaternionNoise::new(extract_seed(seed)?, rank_from(rank)?)
+                .map_err(to_py_err)?;
             Ok(Self { inner })
         }
 
@@ -598,15 +618,23 @@ noise_class!(
 
         /// A sampler with the same rank and a different seed.
         fn with_seed(&self, seed: &Bound<'_, PyAny>) -> PyResult<Self> {
-            Ok(Self { inner: self.inner.with_seed(extract_seed(seed)?) })
+            Ok(Self {
+                inner: self.inner.with_seed(extract_seed(seed)?),
+            })
         }
 
         fn __repr__(&self) -> String {
-            format!("QuaternionNoise(seed={}, rank={})", self.inner.seed(), self.inner.rank())
+            format!(
+                "QuaternionNoise(seed={}, rank={})",
+                self.inner.seed(),
+                self.inner.rank()
+            )
         }
 
         fn __eq__(&self, other: &Bound<'_, PyAny>) -> bool {
-            other.extract::<PyRef<'_, Self>>().is_ok_and(|o| o.inner == self.inner)
+            other
+                .extract::<PyRef<'_, Self>>()
+                .is_ok_and(|o| o.inner == self.inner)
         }
 
         fn __hash__(&self) -> u64 {
@@ -626,7 +654,12 @@ noise_class!(
     /// ``OctonionNoise(seed, rank=1)``. The Octonion Tree is a rank-one model; passing
     /// ``rank != 1`` raises ``ValueError``. The tree shape depends on the dimension,
     /// which is taken from the length of each point.
-    PyOctonionNoise, "OctonionNoise", fgn::OctonionNoise, PyOctonionCache, "OctonionCache", fgn::OctonionCache,
+    PyOctonionNoise,
+    "OctonionNoise",
+    fgn::OctonionNoise,
+    PyOctonionCache,
+    "OctonionCache",
+    fgn::OctonionCache,
     {
         #[new]
         #[pyo3(signature = (seed, rank=1))]
@@ -637,7 +670,9 @@ noise_class!(
                     "the Octonion Tree is a rank-one model; rank must be 1",
                 ));
             }
-            Ok(Self { inner: fgn::OctonionNoise::new(seed) })
+            Ok(Self {
+                inner: fgn::OctonionNoise::new(seed),
+            })
         }
 
         /// Always 1: the Octonion Tree is a rank-one model.
@@ -648,7 +683,9 @@ noise_class!(
 
         /// A sampler with a different seed.
         fn with_seed(&self, seed: &Bound<'_, PyAny>) -> PyResult<Self> {
-            Ok(Self { inner: self.inner.with_seed(extract_seed(seed)?) })
+            Ok(Self {
+                inner: self.inner.with_seed(extract_seed(seed)?),
+            })
         }
 
         fn __repr__(&self) -> String {
@@ -656,7 +693,9 @@ noise_class!(
         }
 
         fn __eq__(&self, other: &Bound<'_, PyAny>) -> bool {
-            other.extract::<PyRef<'_, Self>>().is_ok_and(|o| o.inner == self.inner)
+            other
+                .extract::<PyRef<'_, Self>>()
+                .is_ok_and(|o| o.inner == self.inner)
         }
 
         fn __hash__(&self) -> u64 {
