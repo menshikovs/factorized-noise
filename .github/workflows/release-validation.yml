@@ -33,7 +33,15 @@ jobs:
       - name: Version consistency (tag, Cargo, CITATION, changelog)
         run: python tools/check_release.py "${GITHUB_REF_NAME:-}"
       - name: Inspect artifact contents
-        run: python tools/check_artifacts.py dist
+        run: |
+          set +e
+          python tools/check_artifacts.py dist > "$RUNNER_TEMP/inspect.log" 2>&1
+          status=$?
+          cat "$RUNNER_TEMP/inspect.log"
+          if [ "$status" -ne 0 ]; then
+            python tools/ci_annotate.py "$RUNNER_TEMP/inspect.log" "artifact inspection (release validation)"
+          fi
+          exit "$status"
       - name: Package the crate
         run: |
           cargo package --list -p factorized-noise

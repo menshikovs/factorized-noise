@@ -6,7 +6,8 @@ It never uploads anything. It:
   1. removes stale build products from the source tree (bytecode, extension modules, PDBs);
   2. builds with ``--remap-path-prefix`` so that no local user/home/checkout path is embedded in the
      native module (panic messages contain source paths otherwise);
-  3. runs ``maturin build``, ``maturin sdist`` and ``cargo package``;
+  3. runs ``maturin build``, normalizes the SBOM inside the wheel (tools/normalize_wheel.py), then
+     ``maturin sdist`` and ``cargo package``;
   4. runs ``twine check`` (if installed) and ``tools/check_artifacts.py``.
 """
 
@@ -19,24 +20,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from normalize_wheel import normalize_directory  # noqa: E402
+from remap_rustflags import rustflags  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-
-
-def home(env: str, default: str) -> Path:
-    return Path(os.environ.get(env) or Path.home() / default)
-
-
-def rustflags() -> str:
-    flags = [os.environ.get("RUSTFLAGS", "")]
-    for source, target in (
-        (home("CARGO_HOME", ".cargo"), "/cargo"),
-        (home("RUSTUP_HOME", ".rustup"), "/rustup"),
-        (ROOT, "/src"),
-    ):
-        flags.append(f"--remap-path-prefix={source}={target}")
-    if sys.platform == "win32":
-        flags.append("-C link-arg=/PDBALTPATH:%_PDB%")  # embed only the PDB file name
-    return " ".join(f for f in flags if f)
 
 
 def run(*cmd: str, env: dict[str, str] | None = None) -> None:
@@ -62,6 +51,7 @@ def main() -> int:
     env = dict(os.environ, RUSTFLAGS=rustflags())
     maturin = [sys.executable, "-m", "maturin"]
     run(*maturin, "build", "--release", "--out", str(out), env=env)
+    normalize_directory(out)  # strip build-machine paths from the SBOM, keep RECORD consistent
     run(*maturin, "sdist", "--out", str(out), env=env)
     run("cargo", "package", "-p", "factorized-noise", "--allow-dirty", env=env)
     crate = next((ROOT / "target" / "package").glob("factorized-noise-*.crate"))

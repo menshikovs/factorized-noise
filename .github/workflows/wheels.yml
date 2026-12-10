@@ -27,6 +27,11 @@ jobs:
         with:
           command: sdist
           args: --out dist
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Inspect the sdist
+        run: python tools/check_artifacts.py dist
       - uses: actions/upload-artifact@v4
         with:
           name: sdist
@@ -50,12 +55,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # Keep build-machine paths out of the native module. The flags remap the checkout, the cargo registry
+      # and the rustup toolchain, on the host and inside the manylinux container (maturin-action forwards
+      # RUSTFLAGS into the container, which mounts the checkout at the same path and keeps cargo in /root).
+      - name: Path-remapping flags
+        shell: bash
+        run: python tools/remap_rustflags.py --github-env
       - uses: PyO3/maturin-action@v1
         with:
           target: ${{ matrix.target }}
           manylinux: ${{ matrix.manylinux || 'off' }}
           command: build
           args: --release --out dist
+      # The CycloneDX SBOM that maturin embeds identifies workspace crates by absolute checkout path.
+      # normalize_wheel.py rewrites only those ids and keeps RECORD consistent.
+      - name: Normalize the SBOM and inspect the wheel
+        shell: bash
+        run: |
+          python tools/normalize_wheel.py dist
+          set +e
+          python tools/check_artifacts.py dist > "$RUNNER_TEMP/inspect.log" 2>&1
+          status=$?
+          cat "$RUNNER_TEMP/inspect.log"
+          if [ "$status" -ne 0 ]; then
+            python tools/ci_annotate.py "$RUNNER_TEMP/inspect.log" "artifact inspection (wheel ${{ matrix.name }})"
+          fi
+          exit "$status"
       - uses: actions/upload-artifact@v4
         with:
           name: wheel-${{ matrix.name }}
