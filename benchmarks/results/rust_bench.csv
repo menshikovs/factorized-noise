@@ -1,0 +1,169 @@
+suite,model,operation,dimension,rank,batch,threads,ns_per_item_median,ns_min,ns_max,note
+pointwise,scalar,sample,3,1,1,1,101.47,101.30,101.68,
+pointwise,scalar,value_gradient,3,1,1,1,149.59,149.23,154.52,
+pointwise,quaternion,sample,3,1,1,1,535.71,535.31,540.00,
+pointwise,quaternion,value_gradient,3,1,1,1,470.33,468.76,472.64,
+pointwise,octonion,sample,3,1,1,1,240.45,239.45,246.35,
+pointwise,octonion,value_gradient,3,1,1,1,550.64,548.84,552.57,
+pointwise,scalar,sample,16,1,1,1,425.22,423.14,431.10,
+pointwise,scalar,value_gradient,16,1,1,1,637.19,636.68,645.75,
+pointwise,quaternion,sample,16,1,1,1,2872.03,2848.39,2943.41,
+pointwise,quaternion,value_gradient,16,1,1,1,5627.01,2480.93,7940.33,
+pointwise,octonion,sample,16,1,1,1,3193.23,3108.62,3708.92,
+pointwise,octonion,value_gradient,16,1,1,1,6405.88,6184.67,8297.14,
+pointwise,scalar,sample,128,1,1,1,6548.63,6040.26,8035.03,
+pointwise,scalar,value_gradient,128,1,1,1,9200.39,9082.23,10636.23,
+pointwise,quaternion,sample,128,1,1,1,48587.89,47962.89,55516.80,
+pointwise,quaternion,value_gradient,128,1,1,1,46685.55,44121.97,57258.79,
+pointwise,octonion,sample,128,1,1,1,25780.13,24582.42,28766.89,
+pointwise,octonion,value_gradient,128,1,1,1,53977.73,51860.94,68738.28,
+pointwise,scalar,sample,1024,1,1,1,52463.67,49050.78,62968.95,
+pointwise,scalar,value_gradient,1024,1,1,1,97899.22,83484.38,153893.36,
+pointwise,quaternion,sample,1024,1,1,1,429229.69,423867.19,550200.00,
+pointwise,quaternion,value_gradient,1024,1,1,1,418139.06,191390.62,526481.25,
+pointwise,octonion,sample,1024,1,1,1,224460.16,215485.16,280739.06,
+pointwise,octonion,value_gradient,1024,1,1,1,453482.81,438026.56,578162.50,
+pointwise,scalar,sample,3,4,1,1,624.22,587.25,851.12,
+pointwise,scalar,value_gradient,3,4,1,1,879.40,838.31,1218.75,
+pointwise,quaternion,sample,3,4,1,1,4673.46,4453.81,6970.68,
+pointwise,quaternion,value_gradient,3,4,1,1,4091.16,4039.83,6075.48,
+pointwise,scalar,sample,16,4,1,1,3217.24,2872.08,3593.30,
+pointwise,scalar,value_gradient,16,4,1,1,3960.01,3873.16,4760.29,
+pointwise,quaternion,sample,16,4,1,1,24477.10,24105.86,32212.01,
+pointwise,quaternion,value_gradient,16,4,1,1,39630.66,20939.06,51836.04,
+pointwise,scalar,sample,128,4,1,1,22585.16,21853.12,27653.91,
+pointwise,scalar,value_gradient,128,4,1,1,40158.50,32879.00,54466.11,
+pointwise,quaternion,sample,128,4,1,1,289215.62,263382.03,369942.97,
+pointwise,quaternion,value_gradient,128,4,1,1,253531.25,224809.38,304622.66,
+pointwise,scalar,sample,1024,4,1,1,248452.34,222705.86,268480.47,
+pointwise,scalar,value_gradient,1024,4,1,1,339167.97,292954.69,400010.16,
+pointwise,quaternion,sample,1024,4,1,1,1912675.00,1837381.25,2068687.50,
+pointwise,quaternion,value_gradient,1024,4,1,1,1744100.00,1701675.00,1768193.75,
+rank_scaling,scalar,sample,64,1,1,1,3432.35,3362.71,3923.19,
+rank_scaling,quaternion,sample,64,1,1,1,26227.34,25045.12,27217.29,
+rank_scaling,scalar,sample,64,2,1,1,8202.15,7705.13,16084.62,
+rank_scaling,quaternion,sample,64,2,1,1,68720.31,54287.30,154422.46,
+rank_scaling,scalar,sample,64,4,1,1,15647.73,14993.63,19495.85,
+rank_scaling,quaternion,sample,64,4,1,1,140149.22,116158.59,184192.58,
+rank_scaling,scalar,sample,64,8,1,1,29418.75,23924.02,32763.48,
+rank_scaling,quaternion,sample,64,8,1,1,227702.34,119731.25,340483.59,
+rank_scaling,scalar,sample,64,16,1,1,65085.94,56636.13,82099.22,
+rank_scaling,quaternion,sample,64,16,1,1,728064.06,504270.31,1233770.31,
+rank_scaling,scalar,sample,64,32,1,1,152973.44,123062.89,291954.69,
+rank_scaling,quaternion,sample,64,32,1,1,1302528.12,1112800.00,1535887.50,
+batch,scalar,sample_batch,16,4,100,1,3557.70,2828.80,4114.58,
+batch,scalar,value_gradient_batch,16,4,100,1,5206.36,3992.31,9494.25,
+batch,scalar,sample_batch,16,4,100,rayon,953.44,935.35,968.90,global pool
+batch,scalar,value_gradient_batch,16,4,100,rayon,1063.51,1051.99,1222.39,global pool
+batch,quaternion,sample_batch,16,4,100,1,43740.88,38786.00,83629.06,
+batch,quaternion,value_gradient_batch,16,4,100,1,39537.12,24421.25,124773.25,
+batch,quaternion,sample_batch,16,4,100,rayon,4184.67,4104.56,4685.05,global pool
+batch,quaternion,value_gradient_batch,16,4,100,rayon,3854.39,3711.99,4435.27,global pool
+batch,octonion,sample_batch,16,1,100,1,5328.45,4049.64,8251.10,
+batch,octonion,value_gradient_batch,16,1,100,1,10699.22,8757.17,23537.67,
+batch,octonion,sample_batch,16,1,100,rayon,977.78,956.33,1009.92,global pool
+batch,octonion,value_gradient_batch,16,1,100,rayon,1370.71,1339.21,1790.47,global pool
+batch,scalar,sample_batch,16,4,1000,1,4786.02,4355.36,6198.40,
+batch,scalar,value_gradient_batch,16,4,1000,1,4549.27,3944.82,6516.80,
+batch,scalar,sample_batch,16,4,1000,rayon,474.35,470.64,494.92,global pool
+batch,scalar,value_gradient_batch,16,4,1000,rayon,582.48,579.61,589.64,global pool
+batch,quaternion,sample_batch,16,4,1000,1,14007.10,13498.90,55449.70,
+batch,quaternion,value_gradient_batch,16,4,1000,1,36558.40,23769.80,151676.70,
+batch,quaternion,sample_batch,16,4,1000,rayon,3544.46,3515.30,3648.46,global pool
+batch,quaternion,value_gradient_batch,16,4,1000,rayon,3205.34,3175.15,3315.94,global pool
+batch,octonion,sample_batch,16,1,1000,1,5130.65,1902.62,5386.45,
+batch,octonion,value_gradient_batch,16,1,1000,1,11218.73,8937.42,16961.78,
+batch,octonion,sample_batch,16,1,1000,rayon,516.36,511.33,530.73,global pool
+batch,octonion,value_gradient_batch,16,1,1000,rayon,887.62,875.77,902.36,global pool
+batch,scalar,sample_batch,16,4,10000,1,4269.62,1533.67,5780.19,
+batch,scalar,value_gradient_batch,16,4,10000,1,5551.50,4636.07,15527.88,
+batch,scalar,sample_batch,16,4,10000,rayon,383.98,381.44,386.90,global pool
+batch,scalar,value_gradient_batch,16,4,10000,rayon,492.80,488.41,577.54,global pool
+batch,quaternion,sample_batch,16,4,10000,1,40760.77,38107.42,45221.79,
+batch,quaternion,value_gradient_batch,16,4,10000,1,36066.54,35604.16,40682.51,
+batch,quaternion,sample_batch,16,4,10000,rayon,3362.35,3353.10,3411.29,global pool
+batch,quaternion,value_gradient_batch,16,4,10000,rayon,3067.27,3012.96,3155.53,global pool
+batch,octonion,sample_batch,16,1,10000,1,5175.44,4443.49,6414.69,
+batch,octonion,value_gradient_batch,16,1,10000,1,9679.65,8140.51,11315.59,
+batch,octonion,sample_batch,16,1,10000,rayon,421.55,420.62,434.14,global pool
+batch,octonion,value_gradient_batch,16,1,10000,rayon,791.58,782.68,801.30,global pool
+batch,scalar,sample_batch,16,4,100000,1,4504.72,4110.51,5285.60,
+batch,scalar,value_gradient_batch,16,4,100000,1,6257.52,3301.72,8840.52,
+batch,scalar,sample_batch,16,4,100000,rayon,379.76,374.86,390.05,global pool
+batch,scalar,value_gradient_batch,16,4,100000,rayon,485.41,481.46,560.28,global pool
+batch,quaternion,sample_batch,16,4,100000,1,28959.79,28899.61,29039.47,
+batch,quaternion,value_gradient_batch,16,4,100000,1,25947.92,25750.82,26055.35,
+batch,quaternion,sample_batch,16,4,100000,rayon,3410.29,3387.43,3754.14,global pool
+batch,quaternion,value_gradient_batch,16,4,100000,rayon,3045.67,3023.40,3150.34,global pool
+batch,octonion,sample_batch,16,1,100000,1,3335.78,3224.23,3385.22,
+batch,octonion,value_gradient_batch,16,1,100000,1,6864.69,6841.05,6953.76,
+batch,octonion,sample_batch,16,1,100000,rayon,418.45,412.38,445.70,global pool
+batch,octonion,value_gradient_batch,16,1,100000,rayon,784.73,780.15,816.18,global pool
+cache,scalar,create_cache,128,4,1,1,27799.07,27573.63,28316.65,
+cache,quaternion,create_cache,128,4,1,1,225690.62,224172.66,233298.44,
+cache,octonion,create_cache,128,1,1,1,29302.44,28706.35,30854.20,
+cache,scalar,update_single,128,4,1,1,906.91,869.85,992.76,
+cache,scalar,update_many_per_edit,128,4,10,1,877.20,859.01,887.77,includes building the edit list
+cache,scalar,update_many_per_edit,128,4,100,1,888.06,872.62,923.56,includes building the edit list
+memory,scalar,cache_retained_bytes,128,4,1,1,6568.00,6568.00,6568.00,bytes, not ns
+cache,quaternion,update_single,128,4,1,1,2253.99,2144.51,2273.19,
+cache,quaternion,update_many_per_edit,128,4,10,1,2041.90,2013.94,2100.31,includes building the edit list
+cache,quaternion,update_many_per_edit,128,4,100,1,2169.27,2109.74,2247.87,includes building the edit list
+memory,quaternion,cache_retained_bytes,128,4,1,1,66952.00,66952.00,66952.00,bytes, not ns
+cache,octonion,update_single,128,1,1,1,730.33,725.41,742.80,
+cache,octonion,update_many_per_edit,128,1,10,1,792.52,773.11,810.80,includes building the edit list
+cache,octonion,update_many_per_edit,128,1,100,1,787.87,778.96,798.95,includes building the edit list
+memory,octonion,cache_retained_bytes,128,1,1,1,33896.00,33896.00,33896.00,bytes, not ns
+cache,scalar,full_recompute,128,4,1,1,24310.79,23782.86,24906.79,baseline for update_single
+cache,octonion,full_recompute,128,1,1,1,26771.58,26638.18,27411.72,baseline for update_single
+cache,scalar,create_cache,1024,4,1,1,221224.22,217995.31,233294.53,
+cache,quaternion,create_cache,1024,4,1,1,1980537.50,1905543.75,2052368.75,
+cache,octonion,create_cache,1024,1,1,1,256546.88,248130.47,259614.06,
+cache,scalar,update_single,1024,4,1,1,908.43,893.98,926.98,
+cache,scalar,update_many_per_edit,1024,4,10,1,892.61,852.39,924.40,includes building the edit list
+cache,scalar,update_many_per_edit,1024,4,100,1,880.10,877.28,893.52,includes building the edit list
+memory,scalar,cache_retained_bytes,1024,4,1,1,49576.00,49576.00,49576.00,bytes, not ns
+cache,quaternion,update_single,1024,4,1,1,2418.17,2329.48,2837.21,
+cache,quaternion,update_many_per_edit,1024,4,10,1,2220.16,2143.71,2327.89,includes building the edit list
+cache,quaternion,update_many_per_edit,1024,4,100,1,2316.30,2283.48,2441.97,includes building the edit list
+memory,quaternion,cache_retained_bytes,1024,4,1,1,532872.00,532872.00,532872.00,bytes, not ns
+cache,octonion,update_single,1024,1,1,1,1032.02,1013.23,1057.87,
+cache,octonion,update_many_per_edit,1024,1,10,1,1082.23,1050.85,1103.78,includes building the edit list
+cache,octonion,update_many_per_edit,1024,1,100,1,1086.22,1074.95,1102.48,includes building the edit list
+memory,octonion,cache_retained_bytes,1024,1,1,1,270440.00,270440.00,270440.00,bytes, not ns
+cache,scalar,full_recompute,1024,4,1,1,194050.00,192497.66,196158.98,baseline for update_single
+cache,octonion,full_recompute,1024,1,1,1,235921.88,225762.50,259757.03,baseline for update_single
+cache,scalar,create_cache,8192,4,1,1,1778856.25,1746137.50,1809918.75,
+cache,quaternion,create_cache,8192,4,1,1,16719200.00,16304300.00,17286350.00,
+cache,octonion,create_cache,8192,1,1,1,2606775.00,2570393.75,2622125.00,
+cache,scalar,update_single,8192,4,1,1,903.52,894.26,921.98,
+cache,scalar,update_many_per_edit,8192,4,10,1,885.08,872.71,892.29,includes building the edit list
+cache,scalar,update_many_per_edit,8192,4,100,1,878.51,864.55,929.96,includes building the edit list
+memory,scalar,cache_retained_bytes,8192,4,1,1,393640.00,393640.00,393640.00,bytes, not ns
+cache,quaternion,update_single,8192,4,1,1,2618.02,2579.78,2706.30,
+cache,quaternion,update_many_per_edit,8192,4,10,1,2423.53,2375.02,2465.00,includes building the edit list
+cache,quaternion,update_many_per_edit,8192,4,100,1,2532.09,2463.77,2570.25,includes building the edit list
+memory,quaternion,cache_retained_bytes,8192,4,1,1,4260232.00,4260232.00,4260232.00,bytes, not ns
+cache,octonion,update_single,8192,1,1,1,1286.07,1270.68,1309.35,
+cache,octonion,update_many_per_edit,8192,1,10,1,1358.86,1350.25,1402.69,includes building the edit list
+cache,octonion,update_many_per_edit,8192,1,100,1,1373.21,1351.12,1474.05,includes building the edit list
+memory,octonion,cache_retained_bytes,8192,1,1,1,2162792.00,2162792.00,2162792.00,bytes, not ns
+cache,scalar,full_recompute,8192,4,1,1,1564668.75,1530509.38,1600862.50,baseline for update_single
+cache,octonion,full_recompute,8192,1,1,1,2016343.75,1957462.50,2065450.00,baseline for update_single
+cache,scalar,create_cache,65536,4,1,1,14684400.00,14252300.00,16030550.00,
+cache,quaternion,create_cache,65536,4,1,1,131183100.00,130238200.00,133883000.00,
+cache,octonion,create_cache,65536,1,1,1,19376950.00,18844800.00,19686550.00,
+cache,scalar,update_single,65536,4,1,1,915.85,906.34,944.21,
+cache,scalar,update_many_per_edit,65536,4,10,1,974.94,673.14,1013.83,includes building the edit list
+cache,scalar,update_many_per_edit,65536,4,100,1,944.61,674.00,968.56,includes building the edit list
+memory,scalar,cache_retained_bytes,65536,4,1,1,3146152.00,3146152.00,3146152.00,bytes, not ns
+cache,quaternion,update_single,65536,4,1,1,2916.97,2815.31,3249.58,
+cache,quaternion,update_many_per_edit,65536,4,10,1,2605.20,2573.24,2726.34,includes building the edit list
+cache,quaternion,update_many_per_edit,65536,4,100,1,2793.06,2711.29,2853.77,includes building the edit list
+memory,quaternion,cache_retained_bytes,65536,4,1,1,34079112.00,34079112.00,34079112.00,bytes, not ns
+cache,octonion,update_single,65536,1,1,1,1608.42,1542.31,1706.05,
+cache,octonion,update_many_per_edit,65536,1,10,1,1634.62,1563.70,1699.70,includes building the edit list
+cache,octonion,update_many_per_edit,65536,1,100,1,1697.32,1307.75,1746.92,includes building the edit list
+memory,octonion,cache_retained_bytes,65536,1,1,1,17301608.00,17301608.00,17301608.00,bytes, not ns
+cache,scalar,full_recompute,65536,4,1,1,12885750.00,12671700.00,13167650.00,baseline for update_single
+cache,octonion,full_recompute,65536,1,1,1,16011000.00,15020100.00,16777500.00,baseline for update_single

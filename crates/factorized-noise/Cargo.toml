@@ -1,0 +1,51 @@
+[package]
+name = "factorized-noise"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Factorized Gradient Noise (FGN): lattice gradient noise with linear-time evaluation, analytical gradients and incremental coordinate updates in any dimension"
+readme = "README.md"
+keywords = ["noise", "procedural", "gradient-noise", "high-dimensional", "perlin"]
+categories = ["algorithms", "graphics", "mathematics", "science"]
+exclude = ["/target"]
+
+[features]
+default = []
+# Multi-threaded batch evaluation (adds the `rayon` dependency; rayon 1.12 needs Rust 1.80).
+parallel = ["dep:rayon"]
+
+[dependencies]
+rayon = { version = "1", optional = true }
+
+[dev-dependencies]
+proptest = "1"
+serde_json = "1"
+
+[[bench]]
+name = "core"
+harness = false
+
+[[example]]
+name = "basic_sampling"
+
+[[example]]
+name = "analytical_gradients"
+
+[[example]]
+name = "incremental_editing"
+
+[[example]]
+name = "compare_ranks"
+
+[[example]]
+name = "texture_pgm"
+
+[[example]]
+name = "parity_dump"
+
+[package.metadata.docs.rs]
+features = ["parallel"]

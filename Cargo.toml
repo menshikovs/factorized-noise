@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/factorized-noise", "crates/python-bindings"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Akims Meņšikovs"]
+rust-version = "1.74"
+repository = "https://github.com/menshikovs/factorized-noise"
+homepage = "https://github.com/menshikovs/factorized-noise"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

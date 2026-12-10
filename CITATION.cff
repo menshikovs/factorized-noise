@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "To cite the software, use this record. For the mathematics and experiments, cite the preferred publication."
+type: software
+title: "factorized-noise: Factorized Gradient Noise for Python and Rust"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/menshikovs/factorized-noise"
+url: "https://github.com/menshikovs/factorized-noise"
+authors:
+  - given-names: Akims
+    family-names: Meņšikovs
+    affiliation: Independent Researcher
+    orcid: https://orcid.org/0009-0000-4779-7553
+preferred-citation:
+  type: report
+  title: "Factorized Gradient Noise: Algorithms, Applications and Mathematical Foundations"
+  authors:
+    - given-names: Akims
+      family-names: Meņšikovs
+      affiliation: Independent Researcher
+      orcid: https://orcid.org/0009-0000-4779-7553

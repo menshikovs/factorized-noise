@@ -1,0 +1,175 @@
+# Continuous integration: build and test only. Nothing here publishes anything.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  rust-lint:
+    name: Rust fmt + clippy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo fmt
+        run: cargo fmt --all -- --check > fmt.log 2>&1 || { python3 tools/ci_annotate.py fmt.log 'cargo fmt'; cat fmt.log; exit 1; }
+      - run: cargo clippy --workspace --all-targets --all-features -- -D warnings
+      - run: cargo doc -p factorized-noise --no-deps --all-features
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+
+  rust-test:
+    name: Rust tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15, macos-15-intel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      # The python-bindings crate needs a Python interpreter only at link time of tests; test the core.
+      - run: cargo test -p factorized-noise --all-features
+      - run: cargo test -p factorized-noise --no-default-features
+      - run: cargo test --doc -p factorized-noise --all-features
+      # The golden vectors were generated on Windows x86-64. Elsewhere the default run above checks
+      # numerical equivalence (abs. tolerance 1e-12). The strict run below is INFORMATIONAL on every
+      # platform except Windows: it records whether bitwise equality also holds, without weakening
+      # any assertion. A failure there must be investigated (libm sin/cos in the quaternion model).
+      - name: Strict bitwise golden vectors
+        shell: bash
+        env:
+          FGN_STRICT_BITS: "1"
+        run: |
+          if cargo test -p factorized-noise --all-features --test golden > strict.log 2>&1; then
+            echo "::notice title=strict-bits golden::bitwise golden vectors match on $RUNNER_OS-$RUNNER_ARCH"
+          else
+            python3 tools/ci_annotate.py strict.log "strict-bits golden differs on $RUNNER_OS-$RUNNER_ARCH" warning
+            cat strict.log
+            if [ "$RUNNER_OS" = "Windows" ]; then exit 1; fi
+          fi
+
+  rust-msrv:
+    name: Rust MSRV (library only)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: rust-version in Cargo.toml must match the tested toolchain
+        run: grep -q '^rust-version = "1.74"' Cargo.toml
+      # Only the library is built: dev-dependencies (proptest) need a newer compiler.
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.74.1"
+      - run: cargo build -p factorized-noise
+      # The optional `parallel` feature pulls in rayon 1.12, which needs Rust 1.80.
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.80.1"
+      - run: cargo build -p factorized-noise --features parallel
+
+  python-lint:
+    name: Python ruff + mypy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ruff mypy numpy
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+
+  python-test:
+    name: Python ${{ matrix.python }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: python -m pip install --upgrade pip maturin pytest hypothesis numpy
+      - name: Build and install the wheel
+        shell: bash
+        run: |
+          maturin build --release --out dist
+          python -m pip install --no-index --find-links dist factorized-noise
+      - name: Test the installed package
+        shell: bash
+        run: python -m pytest tests/python -q --tb=short > pytest.log 2>&1 || { python tools/ci_annotate.py pytest.log "pytest py${{ matrix.python }} ${{ matrix.os }}"; cat pytest.log; exit 1; }
+
+  python-min-numpy:
+    name: Python 3.12 with the oldest supported NumPy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: python -m pip install --upgrade pip maturin pytest hypothesis "numpy==1.26.4"
+      - run: |
+          maturin build --release --out dist
+          python -m pip install --no-index --find-links dist factorized-noise
+      - run: python -m pytest tests/python -q
+
+  sdist-standalone:
+    name: sdist builds and passes tests on its own
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+      - run: python -m pip install --upgrade pip maturin
+      - run: maturin sdist --out "$RUNNER_TEMP/sdist"
+      - name: Extract outside the checkout, install from the sdist, test
+        run: |
+          mkdir "$RUNNER_TEMP/x" && tar -xzf "$RUNNER_TEMP"/sdist/*.tar.gz -C "$RUNNER_TEMP/x"
+          cd "$RUNNER_TEMP/x"/factorized_noise-*
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install numpy pytest hypothesis .
+          "$RUNNER_TEMP/venv/bin/python" -m pytest tests/python -q
+
+  crate-package:
+    name: crate packages and builds as a dependency
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo package -p factorized-noise
+      - name: Use the packaged crate from a separate project
+        run: |
+          mkdir "$RUNNER_TEMP/c" && tar -xzf target/package/factorized-noise-*.crate -C "$RUNNER_TEMP/c"
+          cd "$RUNNER_TEMP" && cargo new consumer -q && cd consumer
+          cargo add factorized-noise --path "$(echo "$RUNNER_TEMP"/c/factorized-noise-*)" -q
+          printf 'fn main(){ let n=factorized_noise::ScalarNoise::new(7,4).unwrap(); println!("{}", n.sample(&[0.137,0.271,0.419]).unwrap()); }\n' > src/main.rs
+          cargo run -q

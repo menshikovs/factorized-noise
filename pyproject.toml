@@ -1,0 +1,95 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "factorized-noise"
+description = "Factorized Gradient Noise (FGN): fast lattice gradient noise in any dimension with analytical gradients and incremental updates, backed by a Rust core"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Akims Meņšikovs" }]
+keywords = ["noise", "procedural-generation", "gradient-noise", "perlin", "high-dimensional", "numpy", "rust"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Typing :: Typed",
+]
+dependencies = ["numpy>=1.26"]
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/menshikovs/factorized-noise"
+Repository = "https://github.com/menshikovs/factorized-noise"
+Issues = "https://github.com/menshikovs/factorized-noise/issues"
+Changelog = "https://github.com/menshikovs/factorized-noise/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/menshikovs/factorized-noise/tree/main/docs"
+
+[project.optional-dependencies]
+viz = ["matplotlib>=3.8", "pillow>=10"]
+test = ["pytest>=8", "hypothesis>=6.100"]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff", "mypy>=1.10", "maturin>=1.8,<2.0", "twine>=5", "build"]
+
+[tool.maturin]
+manifest-path = "crates/python-bindings/Cargo.toml"
+python-source = "python"
+module-name = "factorized_noise._native"
+features = ["pyo3/extension-module"]
+# Never ship build products or bytecode that happen to sit in the source tree.
+exclude = [
+    "**/__pycache__/**",
+    "**/*.pyc",
+    "**/*.pyd",
+    "**/*.pdb",
+    "**/*.so",
+    "**/*.dylib",
+    ".venv/**",
+    "target/**",
+]
+include = [
+    { path = "LICENSE", format = "sdist" },
+    { path = "THIRD_PARTY_NOTICES.md", format = "sdist" },
+    { path = "tests/**/*", format = "sdist" },
+    { path = "reference/**/*", format = "sdist" },
+    { path = "benchmarks/**/*", format = "sdist" },
+    { path = "examples/**/*", format = "sdist" },
+    { path = "docs/*.md", format = "sdist" },
+    { path = "crates/factorized-noise/tests/data/*", format = "sdist" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["reference"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Long prose strings in generators and tests are not split by the formatter; benchmark and
+# test lambdas capture loop variables on purpose and are called immediately.
+"tools/*" = ["E501"]
+"tests/*" = ["E501", "B023"]
+"benchmarks/*" = ["E501", "B023"]
+"examples/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["python/factorized_noise"]
