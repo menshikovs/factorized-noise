@@ -116,12 +116,37 @@ Results on `f4fd2dd` and `2acb303` (a platform is listed as passed only if its j
 
 Linux ARM64 was exercised through the wheel build and an install smoke test only, not the full Rust/Python suites.
 
+## Cross-platform artifact fix (commit `2026245`)
+
+The first release validation on tag `v0.1.0` (`1bfff81`) failed `tools/check_artifacts.py`: build-machine paths in the
+native modules (macOS, Windows) and in the CycloneDX SBOM (all platforms).
+
+* **Causes.** (1) `wheels.yml` built without `--remap-path-prefix`; only the local `tools/build_release.py` had it, so CI
+  wheels embedded the runner's checkout, cargo registry and rustup paths in panic locations. (2) maturin embeds a
+  cargo-cyclonedx SBOM whose `bom-ref`/`dependsOn` values for workspace crates are cargo package ids
+  `path+file:///<absolute checkout>#name@version`. This is not configurable in maturin or cargo-cyclonedx. The old scanner
+  also missed the forward-slash Windows form, so the local Windows wheel carried it unnoticed.
+* **Fix.** `tools/remap_rustflags.py` is the single source of `RUSTFLAGS` for local builds and for CI, including the
+  manylinux container (maturin-action forwards `RUSTFLAGS`, mounts the checkout at its host path and keeps cargo in
+  `/root`). `tools/normalize_wheel.py` rewrites only the workspace ids to `path+file:///workspace/crates/...`, verifies that
+  nothing else in the SBOM changed, and updates `RECORD`. Dependency identities, versions, licenses, hashes, purls and the
+  graph are preserved. `tools/check_artifacts.py` keeps every earlier check and adds drive-letter and `file://` paths,
+  toolchain paths under `/root`, an SBOM rule, `RECORD` verification and match context. No scanner exception was added.
+  Regression tests: `tests/python/test_release_tools.py` (17).
+* **Result on `2026245`:** CI 25/25 jobs and Wheels 14/14 jobs succeeded; the artifact inspection step passed for the
+  Windows x86-64, Linux x86-64, Linux ARM64, macOS ARM64 and macOS x86-64 wheels and for the sdist. Locally: 115 Python tests
+  passed, golden vectors bitwise, wheel install in a clean venv, `twine check` passed. No algorithm, API or numerical test changed.
+* **Tag.** `v0.1.0` points to `1bfff81`, which predates this fix. `publish-pypi.yml` uses the workflow files of the tag it
+  runs from, so publishing from that tag would build unchecked wheels. The tag has not been moved by this work.
+* **Published state.** crates.io has `factorized-noise` 0.1.0 (checksum equals the locally built `.crate`).
+  PyPI and TestPyPI have no `factorized-noise` project. No GitHub release exists.
+
 ## Pending (not run)
 
-* **Platforms never built or tested:** Windows ARM64, musllinux, PyPy, free-threaded CPython; Python 3.15+.
-* TestPyPI/PyPI/crates.io installation; docs.rs build.
-* Re-run of `Rust tests (macos-15-intel)` on the latest commit.
+* **Not built or tested:** Windows ARM64, musllinux, PyPy, free-threaded CPython; Python 3.15+.
+* TestPyPI/PyPI installation; docs.rs build.
 * Zenodo record publication (DOI reserved only).
+* Release validation (`release-validation.yml`) on a tag that contains `2026245`.
 
 ## Actions after the GitHub repository exists (in order)
 
