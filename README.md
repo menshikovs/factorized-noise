@@ -216,7 +216,6 @@ Software version 0.1.0 is published on PyPI and crates.io (git tag `v0.1.0`).
 -->
 
 ```bibtex
-% The article DOI is reserved and not yet published.
 @techreport{mensikovs2026fgn,
   author      = {Me{\c{n}}{\v{s}}ikovs, Akims},
   title       = {Factorized Gradient Noise: Algorithms, Applications and Mathematical Foundations},
